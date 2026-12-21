@@ -1,21 +1,76 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --background: #080D12;
+    --surface: #111A20;
+    --surface-light: #19252B;
+    --gold: #D6B879;
+    --gold-light: #F0D9A5;
+    --text: #F4F0E8;
+    --muted: #9BA7A3;
+    --green: #294B3B;
+}
+
 body {
-    background: #011635;
-    color: white;
-    font-family: cursive;
-    font-size: min(18px);
-    text-align: center;
-    padding: 16px;
+    margin: 0;
+    padding: 40px 16px;
     min-height: 100vh;
+
+    background:
+        radial-gradient(ellipse at 50% 45%, #172923 0%, transparent 65%),
+        var(--background);
+
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    text-align: center;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 58px);
+    font-weight: 600;
+    letter-spacing: -1.5px;
+    color: var(--gold-light);
+    margin: 20px 0 8px;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+#count {
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#hint {
+    color: var(--gold);
+    font-size: 14px;
 }
 
 #tree {
     position: relative;
     width: fit-content;
-    margin: 16px auto;
+    margin: 35px auto;
+}
+
+#treeCanvas {
+    position: relative;
+    width: fit-content;
+    margin: auto;
 }
 
 #treeImage {
@@ -23,33 +78,336 @@ body {
     width: 300px;
     max-width: 80vw;
     height: auto;
+
+    filter:
+        drop-shadow(0 0 25px rgba(214, 184, 121, 0.12));
 }
 
-#tree.placing {
-    outline: 3px dashed gold;
+#treeCanvas.placing {
+    outline: 2px dashed var(--gold);
+    outline-offset: 8px;
+    border-radius: 12px;
 }
 
-.outline {
-    background: transparent;
-    color: inherit;
-}
-
-#hangButton {
+button {
+    padding: 12px 22px;
+    border: 1px solid rgba(214, 184, 121, 0.4);
     border-radius: 999px;
-    color: black;
-    padding: 10px;
+
+    background: var(--gold);
+    color: #151811;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(214, 184, 121, 0.2);
+}
+
+button.outline {
+    background: transparent;
+    color: var(--text);
+}
+
+button.outline:hover {
+    background: var(--surface-light);
 }
 
 .gift {
     position: absolute;
     width: 10%;
     transform: translate(-50%, -50%);
+    cursor: pointer;
+
+    filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4));
+
+    transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .gift:hover {
     transform: translate(-50%, -50%) scale(1.2);
+    filter: drop-shadow(0 0 10px rgba(240, 217, 165, 0.7));
 }
 
-#tree.placing .gift {
+#treeCanvas.placing .gift {
     pointer-events: none;
 }
+
+dialog {
+    width: min(420px, calc(100% - 32px));
+    padding: 28px;
+    border: 1px solid rgba(214, 184, 121, 0.25);
+    border-radius: 20px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    box-shadow: 0 25px 100px rgba(0, 0, 0, 0.65);
+}
+
+dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+dialog label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #34423E;
+    border-radius: 10px;
+
+    background: #0B1216;
+    color: var(--text);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: var(--gold);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.note {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+#picker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 20px 0 26px;
+}
+
+#picker label {
+    position: relative;
+    cursor: pointer;
+}
+
+#picker input {
+    position: absolute;
+    opacity: 0;
+}
+
+#picker img {
+    display: block;
+    width: 76px;
+    height: 76px;
+    padding: 9px;
+    object-fit: contain;
+
+    background: #17271F;
+    border: 2px solid #35533D;
+    border-radius: 8px;
+
+    box-shadow: 0 4px 0 #0A1710;
+
+    transition: transform 0.2s ease,
+                background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+#picker label:hover img {
+    transform: translateY(-5px) rotate(-3deg);
+    background: #263C2C;
+}
+
+#picker input:checked + img {
+    background: #472526;
+    border-color: #D6B879;
+
+    box-shadow:
+        0 4px 0 #281617,
+        0 0 16px rgba(214, 184, 121, 0.25);
+
+    transform: translateY(-4px);
+}
+
+#picker input:focus-visible + img {
+    outline: 2px solid #F0D9A5;
+    outline-offset: 4px;
+}
+
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 12px;
+    }
+
+    #tree {
+        margin: 25px auto;
+    }
+
+    dialog {
+        padding: 22px;
+    }
+}
+
+:root {
+    --christmas-red: #A83D3D;
+    --christmas-green: #28543D;
+    --snow: #F4F1E8;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(35, 85, 57, 0.28), transparent 65%),
+        radial-gradient(ellipse at 50% 0%, rgba(168, 61, 61, 0.12), transparent 55%),
+        #080D12;
+}
+
+h1 {
+    text-shadow: 0 0 25px rgba(214, 184, 121, 0.2);
+}
+
+#treeImage {
+    filter:
+        drop-shadow(0 0 18px rgba(214, 184, 121, 0.2))
+        drop-shadow(0 0 45px rgba(40, 84, 61, 0.25));
+}
+
+.gift {
+    filter: drop-shadow(0 0 5px rgba(214, 184, 121, 0.25));
+}
+
+#hangButton {
+    background: var(--christmas-red);
+    border-color: var(--christmas-red);
+    color: white;
+}
+
+#hangButton:hover {
+    background: #C25454;
+    box-shadow: 0 5px 25px rgba(168, 61, 61, 0.3);
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -100% 0 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(2px 2px at 20px 30px, white 50%, transparent),
+        radial-gradient(2px 2px at 80px 120px, white 50%, transparent),
+        radial-gradient(3px 3px at 160px 70px, white 50%, transparent),
+        radial-gradient(2px 2px at 230px 180px, white 50%, transparent);
+
+    background-size: 270px 220px;
+    animation: snowfall 18s linear infinite;
+    opacity: 0.35;
+}
+
+body::after {
+    background-size: 190px 250px;
+    animation-duration: 28s;
+    animation-delay: -10s;
+    opacity: 0.2;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
+#readBox {
+    text-align: center;
+    border: 1px solid #806B42;
+    border-radius: 6px;
+    background:
+        linear-gradient(145deg, #192B22, #101B18);
+    padding: 35px 28px;
+    max-width: 380px;
+    overflow: visible;
+}
+
+.readDecoration {
+    color: #D6B879;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+}
+
+#readGift {
+    width: 95px;
+    height: 95px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 12px rgba(0,0,0,0.4));
+    animation: giftReveal 0.5s ease both;
+}
+
+.readDivider {
+    color: #D6B879;
+    margin: 18px 0;
+    font-size: 20px;
+}
+
+#readMessage {
+    color: #F4F0E8;
+    font-family: 'Playfair Display', serif;
+    font-size: 21px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    margin: 15px 0;
+}
+
+#readName {
+    color: #D6B879;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin: 20px 0 25px;
+}
+
+#closeButton {
+    border-color: #806B42;
+    color: #F0D9A5;
+}
+
+@keyframes giftReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+

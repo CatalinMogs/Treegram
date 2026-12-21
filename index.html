@@ -12,9 +12,14 @@
         <p id="hint" hidden>tap the tree where you want your gift!</p>
         
         <div id="tree">
-            <img src="assets/tree.png" alt="A christmas tree"> <br> <br>
+            <div id="treeCanvas">
+                <img id="treeImage" src="assets/tree.png" alt="A christmas tree">
+            </div>
+
+            <br><br>
+            
             <button id="hangButton">leave me a gift!</button>
-            <button id="cancelButton" class="outline" hidden>cancel :[</button>
+            <button id="cancelButton" class="outline" hidden>close :D</button>
         </div>
         
         <dialog id="writeBox">
@@ -25,27 +30,29 @@
                 <div id="picker">
                     <label><input type="radio" name="gift" value="gift1.png" checked><img src="assets/gift1.png" alt="Gift 1"></label>
                     <label><input type="radio" name="gift" value="gift2.png"><img src="assets/gift2.png" alt="Gift 2"></label>
-                    <label><input type="radio" name="gift" value="gift2.png"><img src="assets/gift3.png" alt="Gift 3"></label>
+                    <label><input type="radio" name="gift" value="gift3.png"><img src="assets/gift3.png" alt="Gift 3"></label>
                 </div>
 
-                <label for="nameInput">your name</label>
+                <label for="nameInput">Your Name</label> <br><br>
                     <input id="nameInput" type="text" maxlength="30" required> <br><br>
 
-                    <label for="messageInput">your message</label>
+                    <label for="messageInput">Your Message</label> <br><br>
                     <textarea id="messageInput" maxlength="200" rows="4" required></textarea>
 
                     <p class="note">everyone who visits this page can read your message :]</p>
 
                     <button type="submit">hang gift on tree :D</button>
-                    <button type="button" id="formCancel" class="outline">cancel</button>
+                    <button type="button" id="formCancel" class="outline">close :D</button>
             </form>
         </dialog>
 
         <dialog id="readBox">
+            <div class="readDecoration">A LITTLE CHRISTMAS MESSAGE</div>
             <img id="readGift" alt="" width="80">
+            <div class="readDivider">❄</div>
             <p id="readMessage"></p>
             <p id="readName" class="note"></p>
-            <button id="closeButton" class="outline"></button>
+            <button id="closeButton" class="outline">close this gift</button>
         </dialog>
 
         <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>

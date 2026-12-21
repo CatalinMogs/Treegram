@@ -8,12 +8,13 @@ const firebaseConfig = {
   appId: "1:160193294509:web:159fa4c7996bcaf333d624"
 };
 
-firebaseConfig.initializeApp(firebaseConfig);
-const notebook = firebaseConfig.databaseURL().ref("gifts");
+firebase.initializeApp(firebaseConfig);
+const notebook = firebase.database().ref("gifts");
 
 const tree = document.getElementById("tree");
 const count = document.getElementById("count");
 const hint = document.getElementById("hint");
+const treeCanvas = document.getElementById("treeCanvas")
 const hangButton = document.getElementById("hangButton");
 const cancelButton = document.getElementById("cancelButton");
 
@@ -36,19 +37,19 @@ let placing = false;
 
 function showGift(gift) {
     const image = document.createElement("img");
-    image.src = gift.picture;
+    image.src = "assets/" + gift.picture;
     image.className = "gift";
     image.style.left = gift.x + "%";
     image.style.top = gift.y + "%";
 
     image.addEventListener("click", function () {
-        readGift.src = gift.picture;
+        readGift.src = "assets/" + gift.picture;
         readMessage.textContent = gift.message;
         readName.textContent = "from " + gift.name;
         readBox.showModal();
     });
 
-    tree.appendChild(image);
+    treeCanvas.appendChild(image);
 
     giftCount = giftCount + 1;
     count.textContent = "gifts: " + giftCount;
@@ -60,7 +61,7 @@ notebook.on("child_added", function (snapshot) {
 
 hangButton.addEventListener("click", function () {
     placing = true;
-    tree.classList.add("placing");
+    treeCanvas.classList.add("placing");
     hint.hidden = false;
     hangButton.hidden = true;
     cancelButton.hidden = false;
@@ -68,7 +69,7 @@ hangButton.addEventListener("click", function () {
 
 function stopPlacing() {
     placing = false;
-    tree.classList.remove("placing");
+    treeCanvas.classList.remove("placing");
     hint.hidden = true;
     hangButton.hidden = false;
     cancelButton.hidden = true;
@@ -76,10 +77,10 @@ function stopPlacing() {
 
 cancelButton.addEventListener("click", stopPlacing);
 
-tree.addEventListener("click", function (event) {
+treeCanvas.addEventListener("click", function (event) {
     if (!placing) return;
 
-    const box = tree.getBoundingClientRect();
+    const box = treeCanvas.getBoundingClientRect();
     tapX = Math.round((event.clientX - box.left) / box.width * 100);
     tapY = Math.round((event.clientY - box.top) / box.height * 100);
 
@@ -89,7 +90,7 @@ tree.addEventListener("click", function (event) {
 
 form.addEventListener("submit", function (event) {
     event.preventDefault();
-    const picture = form.querySelector("input[name='gift']:checked").ariaValueMax;
+    const picture = form.querySelector("input[name='gift']:checked").value;
 
     notebook.push({
         name: nameinput.value.trim(),
